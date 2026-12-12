@@ -25,6 +25,11 @@ def show_network_info():
     print("Имя компьютера:", network_info["hostname"])
     print("IP-адрес:", network_info["ip_address"])
 
+    if network_info["internet"]:
+        print("Интернет: доступен")
+    else:
+        print("Интернет: недоступен")
+
 def main():
     show_terminal_info()
     show_network_info()
