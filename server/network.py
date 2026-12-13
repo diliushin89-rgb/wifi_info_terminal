@@ -14,11 +14,11 @@ def check_internet(): # функция проверки интернета.
     except requests.RequestException:
         return False
 
-def get_network_interface():
-    interfaces = psutil.net_if_addrs()
+def get_network_interface(): # основная сетевая информация.
+    interfaces = psutil.net_if_addrs() # получение названия сетевых адаптеров и адреса.
     return interfaces
 
-def get_network_interfaces_status():
+def get_network_interfaces_status(): # проверка состояния интерфейсов.
     interfaces_status = psutil.net_if_stats()
     return interfaces_status
 
