@@ -1,5 +1,6 @@
 import socket
 import requests
+import psutil
 
 def get_local_ip(): # занимается получением локального IP.
     with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sock:
@@ -12,6 +13,14 @@ def check_internet(): # функция проверки интернета.
         return response.status_code == 200
     except requests.RequestException:
         return False
+
+def get_network_interface():
+    interfaces = psutil.net_if_addrs()
+    return interfaces
+
+def get_network_interfaces_status():
+    interfaces_status = psutil.net_if_stats()
+    return interfaces_status
 
 def get_network_info():
     hostname = socket.gethostname() # возвращает имя текущего ПК

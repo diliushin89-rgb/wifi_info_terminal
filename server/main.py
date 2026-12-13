@@ -1,4 +1,7 @@
+import socket
 from network import get_network_info
+from network import get_network_interface
+from network import get_network_interfaces_status
 
 # создание переменной для хранения название устройства,
 # версию программы, состояние подключения и другие данные.
@@ -29,6 +32,23 @@ def show_network_info():
         print("Интернет: доступен")
     else:
         print("Интернет: недоступен")
+
+    interfaces = get_network_interface()
+
+    print("\nИнформация об интерфейсах:")
+    for interface_name, addresses in interfaces.items():
+        for address in addresses:
+            if address.family == socket.AF_INET:
+                print(f"{interface_name}: {address.address}")
+
+    interface_status = get_network_interfaces_status()
+
+    print("\nСостояние интерфейсов:")
+    for interface_name, stats in interface_status.items():
+        if stats.isup:
+            print(f"{interface_name}: Активен")
+        else:
+            print(f"{interface_name}: Не активен")
 
 def main():
     show_terminal_info()
