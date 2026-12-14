@@ -34,21 +34,20 @@ def show_network_info():
         print("Интернет: недоступен")
 
     interfaces = get_network_interface()
-
-    print("\nИнформация об интерфейсах:")
-    for interface_name, addresses in interfaces.items():
-        for address in addresses:
-            if address.family == socket.AF_INET:
-                print(f"{interface_name}: {address.address}")
-
     interface_status = get_network_interfaces_status()
 
     print("\nСостояние интерфейсов:")
-    for interface_name, stats in interface_status.items():
+
+    for interface_name, addresses in interfaces.items():
+        stats = interface_status.get(interface_name)
         if stats.isup:
-            print(f"{interface_name}: Активен")
+            status = "Активен"
         else:
-            print(f"{interface_name}: Не активен")
+            status = "Не активнен"
+
+        for address in addresses:
+            if address.family == socket.AF_INET:
+                print(f"{interface_name}: {address.address} - {status}")
 
 def main():
     show_terminal_info()
