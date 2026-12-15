@@ -40,10 +40,14 @@ def show_network_info():
 
     for interface_name, addresses in interfaces.items():
         stats = interface_status.get(interface_name)
+
+        if stats is None:
+            continue
+
         if stats.isup:
             status = "Активен"
         else:
-            status = "Не активнен"
+            status = "Не активен"
 
         for address in addresses:
             if address.family == socket.AF_INET:
