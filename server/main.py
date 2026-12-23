@@ -1,7 +1,5 @@
-import socket
 from network import get_network_info
-from network import get_network_interface
-from network import get_network_interfaces_status
+from network import get_network_interfaces_info
 
 # создание переменной для хранения название устройства,
 # версию программы, состояние подключения и другие данные.
@@ -13,7 +11,8 @@ terminal_info = {
     "wifi": "DISCONNECTED"
 }
 
-def show_terminal_info():
+def show_terminal_info():  # Выводит основную информацию о терминале.
+
     print("\nИнформация о терминале:")
 
     print("Название:", terminal_info["name"])
@@ -21,9 +20,9 @@ def show_terminal_info():
     print("Статус:", terminal_info["status"])
     print("Wi-Fi:", terminal_info["wifi"])
 
-def show_network_info():
+def show_network_info(): # Получает и отображает сетевую информацию.
     network_info = get_network_info()
-
+    interfaces_info = get_network_interfaces_info()
     print("\nСетевая информация:")
     print("Имя компьютера:", network_info["hostname"])
     print("IP-адрес:", network_info["ip_address"])
@@ -33,25 +32,19 @@ def show_network_info():
     else:
         print("Интернет: недоступен")
 
-    interfaces = get_network_interface()
-    interface_status = get_network_interfaces_status()
-
     print("\nСостояние интерфейсов:")
 
-    for interface_name, addresses in interfaces.items():
-        stats = interface_status.get(interface_name)
+    for interface in interfaces_info:
+        interface_name = interface["name"]
+        interface_address = interface["ipv4"]
+        is_up = interface["is_up"]
 
-        if stats is None:
-            continue
-
-        if stats.isup:
+        if is_up:
             status = "Активен"
         else:
             status = "Не активен"
 
-        for address in addresses:
-            if address.family == socket.AF_INET:
-                print(f"{interface_name}: {address.address} - {status}")
+        print(f"Name: {interface_name}\nIPv4: {interface_address}\nStatus: {status}\n")
 
 def main():
     show_terminal_info()

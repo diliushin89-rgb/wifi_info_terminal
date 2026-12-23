@@ -35,3 +35,34 @@ def get_network_info():
     }
 
     return network_info
+
+"""
+    Собирает информацию о сетевых интерфейсах.
+    Получает IPv4-адрес и состояние каждого интерфейса.
+    Возвращает список словарей с сетевой информацией.
+    """
+
+def get_network_interfaces_info():
+    interfaces = get_network_interface() # Получаем адреса.
+    interface_status = get_network_interfaces_status() # Получаем состояние интерфейса.
+    interfaces_info = []  # Создаём пустой список для хранения информации.
+
+    for interface_name, addresses in interfaces.items():
+        stats = interface_status.get(interface_name)
+
+        if stats is None:
+            continue
+
+        is_up = stats.isup
+
+        for address in addresses:
+            if address.family == socket.AF_INET: # Оставляем только IPv4-адреса.
+                ipv4 = address.address
+
+                interfaces_info.append({  # Добавляем информацию об интерфейсе в список.
+                    "name": interface_name,
+                    "ipv4": ipv4,
+                    "is_up": is_up
+                })
+
+    return interfaces_info
